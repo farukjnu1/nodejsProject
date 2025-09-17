@@ -1,0 +1,30 @@
+<!DOCTYPE html> <html xmlns="http://www.w3.org/1999/xhtml"> <head> <title></title> <script src="Scripts/jquery-3.2.1.min.js"></script> <style type="text/css"> #container { width: 800px; margin: 20px auto; }
+    #row { width: 500px; margin: 20px auto; margin-top: 7px; }
+    label { display: inline-block; width: 150px; font-weight:bold; }
+    #output { width: 300px; margin: 20px auto; margin-top: 50px; color: red; }
+    #b { margin-left: 320px; width: 120px; height: 40px; background: lime; font-size: 25px; font-weight: bold; }
+    #logo { width: 100%; height: 70px; text-align: center; }
+    h1 { color: red; font-size: 35px;
+    margin-bottom: 0; }
+    #menu { width: 100%; height: 60px; margin-bottom: 50px; }
+    a[href='#'] { float: left; color: blue; }
+    a[href='#1'] { float: right; color: blue; }
+    #footer { width: 100%; text-align: center; height: 50px; background: #808080; border-radius: 15px; }
+    #footer p { padding: 12px; } textarea{ vertical-align:top; width:166px; } </style> <script type="text/javascript"> $(document).ready(function () { $("#b").click(function () { $.ajax({ url: '/submitdata', type: "POST", data: $("#frm").serialize(), dataType: 'json', }) .done(function (data) { $("#output").html( "Thank you, " + data.name + '</br>' + "We will contact you at " + data.email + '</br>' + "Your message: " +data.message+'</br>'
+    ) }) }) }) 
+    </script>
+    </head> 
+    <body> 
+        <div id="container"> <div id="logo"> <h1>Contoso Ltd.</h1> <p>Your success equals our success.</p>
+    </div> <div id="menu"> <a href="#">HOME</a> <a href="#1">ADVERTISEMENT</a> </div> 
+    <form method="post" action="/submitdata" id="frm"> <div id="row"> 
+        <label for="fname">First Name :</label> 
+        <input type="text" name="fname" id="fname" /> </div> <div id="row"> <label for="lname">Last Name :</label> <input type="text" name="lname" id="lname" /> </div> <div id="row"> <label for="email">Email :</label> <input type="text" name="email" id="email" /> </div>
+    <div id="row"> <label for="message">Message :</label> <textarea type="text" name="message" id="message"></textarea> </div><br /> 
+    <button id="b" type="submit">Submit</button> 
+</form> 
+<div id="output"></div> <div id="footer"><p>Copyright &copy;2017,Contoso Ltd.All rights reserved.</p>
+    </div> 
+</div> 
+</body> 
+</html>
